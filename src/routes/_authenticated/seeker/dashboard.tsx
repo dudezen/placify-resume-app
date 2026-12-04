@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Briefcase, FileText, Compass } from "lucide-react";
+import { Sparkles, Briefcase, FileText, Compass, MessageSquareQuote, BookOpen, Mic, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/seeker/dashboard")({
   component: SeekerDashboard,
@@ -76,7 +76,68 @@ function SeekerDashboard() {
           </Button>
         </div>
       </Card>
+
+      <div className="space-y-4">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight">Interview Readiness</h2>
+          <p className="text-sm text-muted-foreground">
+            Prepare for technical and behavioral rounds with resume-grounded questions, quick revision notes, and AI mock interviews.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          <InterviewCard
+            icon={<MessageSquareQuote className="h-5 w-5" />}
+            title="Resume Questions"
+            desc="Generate likely interview questions tied directly to your projects, skills, and experience."
+            to="/seeker/resume-questions"
+          />
+          <InterviewCard
+            icon={<BookOpen className="h-5 w-5" />}
+            title="Core Notes & FAQs"
+            desc="Revise bite-sized 1–3 line answers across DSA, OOPs, DBMS, OS, CN, System Design & HR."
+            to="/seeker/core-notes"
+          />
+          <InterviewCard
+            icon={<Mic className="h-5 w-5" />}
+            title="AI Mock Interview"
+            desc="Run a 5-question interactive session with instant AI scorecard feedback and sample answers."
+            to="/seeker/mock-interview"
+          />
+        </div>
+      </div>
     </div>
+  );
+}
+
+function InterviewCard({
+  icon,
+  title,
+  desc,
+  to,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+  to: string;
+}) {
+  return (
+    <Card className="flex flex-col justify-between p-6 transition-all hover:border-primary/40 hover:shadow-md">
+      <div>
+        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-primary">
+          {icon}
+        </div>
+        <h3 className="font-semibold">{title}</h3>
+        <p className="mt-1.5 text-sm text-muted-foreground">{desc}</p>
+      </div>
+      <div className="mt-4">
+        <Button asChild variant="outline" size="sm" className="w-full justify-between">
+          <Link to={to}>
+            Open {title}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </div>
+    </Card>
   );
 }
 

@@ -96,6 +96,9 @@ function Landing() {
             features={[
               "Upload resume, get instant ATS score",
               "Smart resume × job description matching",
+              "Resume-based interview question predictor & STAR tips",
+              "Bite-sized Core Notes & FAQs across CS fundamentals",
+              "Interactive AI Mock Interview with live scorecard",
               "Personalized career roadmaps for any role",
               "AI-powered rewrite suggestions",
               "Browse jobs from verified recruiters",
@@ -136,6 +139,9 @@ function Landing() {
                 {[
                   ["ATS scoring", true, false],
                   ["Resume × JD matching", true, true],
+                  ["Resume-based question predictor", true, false],
+                  ["Core CS & HR revision flashcards", true, false],
+                  ["Interactive AI mock interviews", true, false],
                   ["Career roadmap generation", true, false],
                   ["Job posting", false, true],
                   ["Applicant screening", false, true],
