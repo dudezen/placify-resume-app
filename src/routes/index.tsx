@@ -94,11 +94,12 @@ function Landing() {
             title="For Job Seekers"
             tagline="Land the right role, faster."
             features={[
-              "Upload resume, get instant ATS score",
+              "Upload PDF, DOC, DOCX, or TXT resumes for instant ATS score",
               "Smart resume × job description matching",
               "Resume-based interview question predictor & STAR tips",
               "Bite-sized Core Notes & FAQs across CS fundamentals",
               "Interactive AI Mock Interview with live scorecard",
+              "Fresher Aptitude Assessments (Quant, Logical, Verbal & DI)",
               "Personalized career roadmaps for any role",
               "AI-powered rewrite suggestions",
               "Browse jobs from verified recruiters",
@@ -138,10 +139,12 @@ function Landing() {
               <tbody>
                 {[
                   ["ATS scoring", true, false],
+                  ["Multi-format resume parsing (PDF/DOCX)", true, true],
                   ["Resume × JD matching", true, true],
                   ["Resume-based question predictor", true, false],
                   ["Core CS & HR revision flashcards", true, false],
                   ["Interactive AI mock interviews", true, false],
+                  ["Fresher aptitude assessments", true, false],
                   ["Career roadmap generation", true, false],
                   ["Job posting", false, true],
                   ["Applicant screening", false, true],

@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Briefcase, FileText, Compass, MessageSquareQuote, BookOpen, Mic, ArrowRight } from "lucide-react";
+import { Sparkles, Briefcase, FileText, Compass, MessageSquareQuote, BookOpen, Mic, GraduationCap, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/seeker/dashboard")({
   component: SeekerDashboard,
@@ -84,7 +84,7 @@ function SeekerDashboard() {
             Prepare for technical and behavioral rounds with resume-grounded questions, quick revision notes, and AI mock interviews.
           </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <InterviewCard
             icon={<MessageSquareQuote className="h-5 w-5" />}
             title="Resume Questions"
@@ -102,6 +102,12 @@ function SeekerDashboard() {
             title="AI Mock Interview"
             desc="Run a 5-question interactive session with instant AI scorecard feedback and sample answers."
             to="/seeker/mock-interview"
+          />
+          <InterviewCard
+            icon={<GraduationCap className="h-5 w-5" />}
+            title="Aptitude Assessment"
+            desc="Practice timed campus placement tests across Quant, Logical, Verbal & Data Interpretation."
+            to="/seeker/aptitude"
           />
         </div>
       </div>

@@ -12,6 +12,7 @@ import {
   MessageSquareQuote,
   BookOpen,
   Mic,
+  GraduationCap,
 } from "lucide-react";
 
 const items: NavItem[] = [
@@ -20,6 +21,7 @@ const items: NavItem[] = [
   { title: "Resume Questions", url: "/seeker/resume-questions", icon: MessageSquareQuote },
   { title: "Core Notes & FAQs", url: "/seeker/core-notes", icon: BookOpen },
   { title: "AI Mock Interview", url: "/seeker/mock-interview", icon: Mic },
+  { title: "Aptitude Assessment", url: "/seeker/aptitude", icon: GraduationCap },
   { title: "My Resumes", url: "/seeker/resumes", icon: FileText },
   { title: "Browse Jobs", url: "/seeker/jobs", icon: Briefcase },
   { title: "Career Roadmaps", url: "/seeker/roadmaps", icon: Compass },

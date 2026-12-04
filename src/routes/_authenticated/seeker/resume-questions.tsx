@@ -17,7 +17,11 @@ import {
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
-import { extractPdfText } from "@/lib/pdf-extract";
+import {
+  ACCEPTED_RESUME_INPUT,
+  extractResumeText,
+  isSupportedResumeFile,
+} from "@/lib/document-extract";
 import { generateResumeInterviewQuestions } from "@/lib/interview.functions";
 import {
   QUESTION_CATEGORIES,
@@ -137,21 +141,16 @@ function ResumeQuestionsPage() {
   };
 
   const handleFileUpload = async (file: File) => {
-    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Please upload a PDF resume.");
+    if (!isSupportedResumeFile(file)) {
+      toast.error("Please upload a PDF, DOC, DOCX, or TXT resume.");
       return;
     }
     setGenerating(true);
     try {
-      const text = await extractPdfText(file);
-      if (!text || text.trim().length < 20) {
-        toast.error("Could not extract enough text from this PDF. Try pasting your resume text.");
-        setGenerating(false);
-        return;
-      }
+      const text = await extractResumeText(file);
       await generateFromText(text, file.name);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to parse PDF.");
+      toast.error(err instanceof Error ? err.message : "Failed to parse document.");
       setGenerating(false);
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -241,7 +240,7 @@ function ResumeQuestionsPage() {
             <input
               ref={fileInputRef}
               type="file"
-              accept="application/pdf,.pdf"
+              accept={ACCEPTED_RESUME_INPUT}
               className="hidden"
               onChange={(e) => {
                 const file = e.target.files?.[0];
@@ -258,7 +257,7 @@ function ResumeQuestionsPage() {
               ) : (
                 <Upload className="mr-2 h-4 w-4" />
               )}
-              Upload PDF Resume
+              Upload Resume (PDF/DOCX/TXT)
             </Button>
             <Button
               size="sm"

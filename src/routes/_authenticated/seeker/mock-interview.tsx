@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -7,15 +7,26 @@ import {
   Award,
   CheckCircle2,
   Clock,
+  FileText,
   Loader2,
   Mic,
   Play,
   RotateCcw,
   Sparkles,
+  Upload,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import {
+  ACCEPTED_RESUME_INPUT,
+  MAX_RESUME_SIZE_BYTES,
+  extractQuickSkills,
+  extractResumeText,
+  getFileExtensionBadge,
+  isSupportedResumeFile,
+} from "@/lib/document-extract";
 import {
   generateMockInterviewQuestions,
   scoreMockInterviewAnswer,
@@ -81,12 +92,21 @@ const SAMPLE_JD = `We are hiring a Software Engineer to build scalable web appli
 
 function MockInterviewPage() {
   const { user } = useAuth();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Setup state
   const [stage, setStage] = useState<"setup" | "session" | "summary">("setup");
   const [mode, setMode] = useState<MockMode>("Resume-Based");
   const [difficulty, setDifficulty] = useState<MockDifficulty>("Mid-Level");
-  const [resumeText, setResumeText] = useState(SAMPLE_RESUME);
+  const [uploadedFile, setUploadedFile] = useState<{
+    name: string;
+    size: number;
+    skills: string[];
+  } | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [extractingFile, setExtractingFile] = useState(false);
+  const [pasteResumeMode, setPasteResumeMode] = useState(false);
+  const [resumeText, setResumeText] = useState("");
   const [jobDescription, setJobDescription] = useState(SAMPLE_JD);
   const [timerEnabled, setTimerEnabled] = useState(true);
 
@@ -118,13 +138,53 @@ function MockInterviewPage() {
     },
   });
 
-  // Pre-fill with primary resume if available
+  // Pre-fill with primary resume if available and no file uploaded yet
   useEffect(() => {
     const primary = resumes.find((r) => r.is_primary && r.parsed_text) || resumes.find((r) => r.parsed_text);
-    if (primary?.parsed_text && resumeText === SAMPLE_RESUME) {
+    if (primary?.parsed_text && !resumeText && !uploadedFile) {
       setResumeText(primary.parsed_text);
+      setUploadedFile({
+        name: primary.file_name,
+        size: primary.parsed_text.length,
+        skills: extractQuickSkills(primary.parsed_text),
+      });
     }
-  }, [resumes]);
+  }, [resumes, resumeText, uploadedFile]);
+
+  const handleResumeFileUpload = async (file: File | null) => {
+    if (!file) return;
+    if (!isSupportedResumeFile(file)) {
+      toast.error("Please upload a PDF, DOC, DOCX, or TXT resume file.");
+      return;
+    }
+    if (file.size > MAX_RESUME_SIZE_BYTES) {
+      toast.error("File too large (max 10MB).");
+      return;
+    }
+    setExtractingFile(true);
+    try {
+      const text = await extractResumeText(file);
+      setResumeText(text);
+      setUploadedFile({
+        name: file.name,
+        size: file.size,
+        skills: extractQuickSkills(text),
+      });
+      setPasteResumeMode(false);
+      toast.success(`Parsed ${file.name}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not parse document.");
+    } finally {
+      setExtractingFile(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
+  const handleRemoveUploadedFile = () => {
+    setUploadedFile(null);
+    setResumeText("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
 
   // Question timer
   useEffect(() => {
@@ -313,10 +373,10 @@ function MockInterviewPage() {
 
           {/* Context Inputs */}
           {(mode === "Resume-Based" || mode === "Combined") && (
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Label htmlFor="mock-resume">Resume Context</Label>
-                <div className="flex flex-wrap gap-1.5">
+                <Label>Upload Resume (PDF, DOC, DOCX, TXT)</Label>
+                <div className="flex flex-wrap items-center gap-1.5">
                   {resumes
                     .filter((r) => r.parsed_text)
                     .map((r) => (
@@ -326,20 +386,160 @@ function MockInterviewPage() {
                         size="sm"
                         variant="outline"
                         className="h-7 text-xs"
-                        onClick={() => setResumeText(r.parsed_text || "")}
+                        onClick={() => {
+                          const text = r.parsed_text || "";
+                          setResumeText(text);
+                          setUploadedFile({
+                            name: r.file_name,
+                            size: text.length,
+                            skills: extractQuickSkills(text),
+                          });
+                          setPasteResumeMode(false);
+                        }}
                       >
                         Use {r.file_name}
                       </Button>
                     ))}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 text-xs"
+                    onClick={() => setPasteResumeMode((v) => !v)}
+                  >
+                    {pasteResumeMode ? "Upload file instead" : "Or paste text"}
+                  </Button>
                 </div>
               </div>
-              <Textarea
-                id="mock-resume"
-                rows={4}
-                value={resumeText}
-                onChange={(e) => setResumeText(e.target.value)}
-                placeholder="Paste your resume summary, projects, skills, and experience..."
-              />
+
+              {pasteResumeMode ? (
+                <div className="space-y-2">
+                  <Textarea
+                    id="mock-resume"
+                    rows={4}
+                    value={resumeText}
+                    onChange={(e) => setResumeText(e.target.value)}
+                    placeholder="Paste your resume summary, projects, skills, and experience..."
+                  />
+                  {!resumeText && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      className="h-7 text-xs"
+                      onClick={() => setResumeText(SAMPLE_RESUME)}
+                    >
+                      Load Sample Resume Text
+                    </Button>
+                  )}
+                </div>
+              ) : uploadedFile ? (
+                <div className="rounded-xl border border-primary/30 bg-accent/20 p-4">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-start gap-3">
+                      <div className="rounded-lg bg-background p-2 text-primary shadow-xs">
+                        <FileText className="h-5 w-5" />
+                      </div>
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-semibold">{uploadedFile.name}</span>
+                          <Badge variant="secondary" className="text-[11px]">
+                            {getFileExtensionBadge(uploadedFile.name)}
+                          </Badge>
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {(uploadedFile.size / 1024).toFixed(1)} KB · {resumeText.length.toLocaleString()} chars extracted
+                        </div>
+                        {uploadedFile.skills.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1 pt-1">
+                            <span className="text-[11px] font-medium text-muted-foreground">
+                              Detected skills:
+                            </span>
+                            {uploadedFile.skills.map((skill) => (
+                              <Badge key={skill} variant="outline" className="text-[11px]">
+                                {skill}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-2">
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept={ACCEPTED_RESUME_INPUT}
+                        className="hidden"
+                        onChange={(e) => handleResumeFileUpload(e.target.files?.[0] ?? null)}
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => fileInputRef.current?.click()}
+                        disabled={extractingFile}
+                      >
+                        Replace File
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={handleRemoveUploadedFile}
+                      >
+                        <X className="mr-1 h-3.5 w-3.5" />
+                        Remove
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragOver(true);
+                  }}
+                  onDragLeave={() => setDragOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragOver(false);
+                    handleResumeFileUpload(e.dataTransfer.files?.[0] ?? null);
+                  }}
+                  onClick={() => !extractingFile && fileInputRef.current?.click()}
+                  className={`group cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-all ${
+                    dragOver
+                      ? "border-primary bg-accent/40"
+                      : "border-border hover:border-primary/60 hover:bg-accent/20"
+                  }`}
+                >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept={ACCEPTED_RESUME_INPUT}
+                    className="hidden"
+                    onChange={(e) => handleResumeFileUpload(e.target.files?.[0] ?? null)}
+                  />
+                  {extractingFile ? (
+                    <div className="flex flex-col items-center gap-2">
+                      <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                      <div className="text-sm font-medium">Parsing resume document…</div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="rounded-full bg-accent p-2.5 transition-transform group-hover:scale-110">
+                        <Upload className="h-5 w-5 text-primary" />
+                      </div>
+                      <div className="text-sm font-medium">
+                        Drop your PDF, DOC, or DOCX resume here or click to upload
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        Max 10MB · Questions will be tailored to your uploaded resume
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

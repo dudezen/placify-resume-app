@@ -5,7 +5,12 @@ import { Upload, FileText, Loader2, Star, Trash2, Download } from "lucide-react"
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
-import { extractPdfText } from "@/lib/pdf-extract";
+import {
+  ACCEPTED_RESUME_INPUT,
+  MAX_RESUME_SIZE_BYTES,
+  extractResumeText,
+  isSupportedResumeFile,
+} from "@/lib/document-extract";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -44,11 +49,11 @@ function ResumesPage() {
 
   const handleUpload = async (file: File) => {
     if (!user) return;
-    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Only PDF files are supported.");
+    if (!isSupportedResumeFile(file)) {
+      toast.error("Supported formats: PDF, DOC, DOCX, or TXT.");
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > MAX_RESUME_SIZE_BYTES) {
       toast.error("File too large (max 10MB).");
       return;
     }
@@ -63,7 +68,7 @@ function ResumesPage() {
 
       let parsedText: string | null = null;
       try {
-        parsedText = await extractPdfText(file);
+        parsedText = await extractResumeText(file);
       } catch {
         // best-effort parse
       }
@@ -124,7 +129,7 @@ function ResumesPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">My Resumes</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Upload up to 10MB PDFs. Your primary resume is used when you apply to jobs.
+          Upload up to 10MB PDF, DOC, DOCX, or TXT files. Your primary resume is used when you apply to jobs.
         </p>
       </div>
 
@@ -135,7 +140,7 @@ function ResumesPage() {
         <input
           ref={inputRef}
           type="file"
-          accept="application/pdf,.pdf"
+          accept={ACCEPTED_RESUME_INPUT}
           className="hidden"
           onChange={(e) => {
             const f = e.target.files?.[0];

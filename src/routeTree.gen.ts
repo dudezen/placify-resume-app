@@ -22,6 +22,7 @@ import { Route as AuthenticatedRecruiterJobsRouteImport } from './routes/_authen
 import { Route as AuthenticatedRecruiterPostJobRouteImport } from './routes/_authenticated/recruiter/post-job'
 import { Route as AuthenticatedRecruiterSettingsRouteImport } from './routes/_authenticated/recruiter/settings'
 import { Route as AuthenticatedSeekerAnalyzerRouteImport } from './routes/_authenticated/seeker/analyzer'
+import { Route as AuthenticatedSeekerAptitudeRouteImport } from './routes/_authenticated/seeker/aptitude'
 import { Route as AuthenticatedSeekerCoreNotesRouteImport } from './routes/_authenticated/seeker/core-notes'
 import { Route as AuthenticatedSeekerDashboardRouteImport } from './routes/_authenticated/seeker/dashboard'
 import { Route as AuthenticatedSeekerMockInterviewRouteImport } from './routes/_authenticated/seeker/mock-interview'
@@ -103,6 +104,12 @@ const AuthenticatedSeekerAnalyzerRoute =
     path: '/analyzer',
     getParentRoute: () => AuthenticatedSeekerRoute,
   } as any)
+const AuthenticatedSeekerAptitudeRoute =
+  AuthenticatedSeekerAptitudeRouteImport.update({
+    id: '/aptitude',
+    path: '/aptitude',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
 const AuthenticatedSeekerCoreNotesRoute =
   AuthenticatedSeekerCoreNotesRouteImport.update({
     id: '/core-notes',
@@ -171,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/recruiter/post-job': typeof AuthenticatedRecruiterPostJobRoute
   '/recruiter/settings': typeof AuthenticatedRecruiterSettingsRoute
   '/seeker/analyzer': typeof AuthenticatedSeekerAnalyzerRoute
+  '/seeker/aptitude': typeof AuthenticatedSeekerAptitudeRoute
   '/seeker/core-notes': typeof AuthenticatedSeekerCoreNotesRoute
   '/seeker/dashboard': typeof AuthenticatedSeekerDashboardRoute
   '/seeker/mock-interview': typeof AuthenticatedSeekerMockInterviewRoute
@@ -194,6 +202,7 @@ export interface FileRoutesByTo {
   '/recruiter/post-job': typeof AuthenticatedRecruiterPostJobRoute
   '/recruiter/settings': typeof AuthenticatedRecruiterSettingsRoute
   '/seeker/analyzer': typeof AuthenticatedSeekerAnalyzerRoute
+  '/seeker/aptitude': typeof AuthenticatedSeekerAptitudeRoute
   '/seeker/core-notes': typeof AuthenticatedSeekerCoreNotesRoute
   '/seeker/dashboard': typeof AuthenticatedSeekerDashboardRoute
   '/seeker/mock-interview': typeof AuthenticatedSeekerMockInterviewRoute
@@ -219,6 +228,7 @@ export interface FileRoutesById {
   '/_authenticated/recruiter/post-job': typeof AuthenticatedRecruiterPostJobRoute
   '/_authenticated/recruiter/settings': typeof AuthenticatedRecruiterSettingsRoute
   '/_authenticated/seeker/analyzer': typeof AuthenticatedSeekerAnalyzerRoute
+  '/_authenticated/seeker/aptitude': typeof AuthenticatedSeekerAptitudeRoute
   '/_authenticated/seeker/core-notes': typeof AuthenticatedSeekerCoreNotesRoute
   '/_authenticated/seeker/dashboard': typeof AuthenticatedSeekerDashboardRoute
   '/_authenticated/seeker/mock-interview': typeof AuthenticatedSeekerMockInterviewRoute
@@ -244,6 +254,7 @@ export interface FileRouteTypes {
     | '/recruiter/post-job'
     | '/recruiter/settings'
     | '/seeker/analyzer'
+    | '/seeker/aptitude'
     | '/seeker/core-notes'
     | '/seeker/dashboard'
     | '/seeker/mock-interview'
@@ -267,6 +278,7 @@ export interface FileRouteTypes {
     | '/recruiter/post-job'
     | '/recruiter/settings'
     | '/seeker/analyzer'
+    | '/seeker/aptitude'
     | '/seeker/core-notes'
     | '/seeker/dashboard'
     | '/seeker/mock-interview'
@@ -291,6 +303,7 @@ export interface FileRouteTypes {
     | '/_authenticated/recruiter/post-job'
     | '/_authenticated/recruiter/settings'
     | '/_authenticated/seeker/analyzer'
+    | '/_authenticated/seeker/aptitude'
     | '/_authenticated/seeker/core-notes'
     | '/_authenticated/seeker/dashboard'
     | '/_authenticated/seeker/mock-interview'
@@ -402,6 +415,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSeekerAnalyzerRouteImport
       parentRoute: typeof AuthenticatedSeekerRoute
     }
+    '/_authenticated/seeker/aptitude': {
+      id: '/_authenticated/seeker/aptitude'
+      path: '/aptitude'
+      fullPath: '/seeker/aptitude'
+      preLoaderRoute: typeof AuthenticatedSeekerAptitudeRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
     '/_authenticated/seeker/core-notes': {
       id: '/_authenticated/seeker/core-notes'
       path: '/core-notes'
@@ -495,6 +515,7 @@ const AuthenticatedRecruiterRouteWithChildren =
 
 interface AuthenticatedSeekerRouteChildren {
   AuthenticatedSeekerAnalyzerRoute: typeof AuthenticatedSeekerAnalyzerRoute
+  AuthenticatedSeekerAptitudeRoute: typeof AuthenticatedSeekerAptitudeRoute
   AuthenticatedSeekerCoreNotesRoute: typeof AuthenticatedSeekerCoreNotesRoute
   AuthenticatedSeekerDashboardRoute: typeof AuthenticatedSeekerDashboardRoute
   AuthenticatedSeekerMockInterviewRoute: typeof AuthenticatedSeekerMockInterviewRoute
@@ -508,6 +529,7 @@ interface AuthenticatedSeekerRouteChildren {
 
 const AuthenticatedSeekerRouteChildren: AuthenticatedSeekerRouteChildren = {
   AuthenticatedSeekerAnalyzerRoute: AuthenticatedSeekerAnalyzerRoute,
+  AuthenticatedSeekerAptitudeRoute: AuthenticatedSeekerAptitudeRoute,
   AuthenticatedSeekerCoreNotesRoute: AuthenticatedSeekerCoreNotesRoute,
   AuthenticatedSeekerDashboardRoute: AuthenticatedSeekerDashboardRoute,
   AuthenticatedSeekerMockInterviewRoute: AuthenticatedSeekerMockInterviewRoute,
