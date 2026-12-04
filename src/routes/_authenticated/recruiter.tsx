@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { DashboardShell, type NavItem } from "@/components/app/DashboardShell";
-import { LayoutDashboard, FilePlus, Briefcase, Users, Settings, Sparkles } from "lucide-react";
+import { LayoutDashboard, FilePlus, Briefcase, Users, Settings, Sparkles, MessageSquare } from "lucide-react";
 
 const items: NavItem[] = [
   { title: "Dashboard", url: "/recruiter/dashboard", icon: LayoutDashboard },
@@ -10,6 +10,7 @@ const items: NavItem[] = [
   { title: "Post a Job", url: "/recruiter/post-job", icon: FilePlus },
   { title: "My Job Postings", url: "/recruiter/jobs", icon: Briefcase },
   { title: "Applicants", url: "/recruiter/applicants", icon: Users },
+  { title: "Responses", url: "/recruiter/responses", icon: MessageSquare },
   { title: "Settings", url: "/recruiter/settings", icon: Settings },
 ];
 

@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Briefcase, Users, BarChart3 } from "lucide-react";
+import { Sparkles, Briefcase, Users, BarChart3, MessageSquare, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/recruiter/dashboard")({
   component: RecruiterDashboard,
@@ -86,6 +86,26 @@ function RecruiterDashboard() {
         </div>
         <Button asChild size="lg">
           <Link to="/recruiter/analyzer">Open Analyzer</Link>
+        </Button>
+      </Card>
+
+      <Card className="flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-start gap-4">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
+            <MessageSquare className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-lg font-bold">Candidate Responses &amp; Messaging</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Update applicant statuses and send 1-click interview invites or quick replies.
+            </p>
+          </div>
+        </div>
+        <Button asChild variant="outline">
+          <Link to="/recruiter/responses">
+            Open Responses
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
         </Button>
       </Card>
     </div>

@@ -14,7 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CheckCircle2, XCircle, Users, Download } from "lucide-react";
+import { CheckCircle2, XCircle, Users, Download, MessageSquare } from "lucide-react";
+import { ensureThreadForApplicant } from "@/lib/responses-store";
 import type { Database } from "@/integrations/supabase/types";
 
 type AppStatus = Database["public"]["Enums"]["application_status"];
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/recruiter/applicants")({
 });
 
 function Applicants() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const { job: selectedJob } = Route.useSearch();
   const qc = useQueryClient();
   const navigate = useNavigate();
@@ -160,6 +161,19 @@ function Applicants() {
               app={a}
               onStatus={(s) => updateStatus(a.id, s)}
               onDownload={() => a.resume?.file_path && downloadResume(a.resume.file_path)}
+              onMessage={() => {
+                const thread = ensureThreadForApplicant({
+                  candidateName: a.seeker?.full_name || "Candidate",
+                  jobTitle: a.job?.title || "Open Role",
+                  companyName: profile?.company_name || "Skill Sync Partner",
+                  recruiterName: profile?.full_name || "Recruiter",
+                  matchScore: a.match_score,
+                });
+                navigate({
+                  to: "/recruiter/responses",
+                  search: { thread: thread.id },
+                });
+              }}
             />
           ))}
         </div>
@@ -172,6 +186,7 @@ function ApplicantCard({
   app,
   onStatus,
   onDownload,
+  onMessage,
 }: {
   app: {
     id: string;
@@ -186,6 +201,7 @@ function ApplicantCard({
   };
   onStatus: (s: AppStatus) => void;
   onDownload: () => void;
+  onMessage: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const greens = useMemo(() => toStringArray(app.green_flags), [app.green_flags]);
@@ -233,7 +249,11 @@ function ApplicantCard({
             </Button>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" size="sm" onClick={onMessage}>
+            <MessageSquare className="mr-1.5 h-4 w-4" />
+            Message / Respond
+          </Button>
           <Select value={app.status} onValueChange={(v) => onStatus(v as AppStatus)}>
             <SelectTrigger className="w-40">
               <SelectValue />

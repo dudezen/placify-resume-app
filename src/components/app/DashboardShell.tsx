@@ -21,6 +21,7 @@ export interface NavItem {
   title: string;
   url: string;
   icon: LucideIcon;
+  badge?: number;
 }
 
 export function DashboardShell({
@@ -68,9 +69,16 @@ function AppSidebar({ items, groupLabel }: { items: NavItem[]; groupLabel: strin
                 return (
                   <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton asChild isActive={active}>
-                      <Link to={item.url} className="flex items-center gap-2">
-                        <item.icon className="h-4 w-4" />
-                        {!collapsed && <span>{item.title}</span>}
+                      <Link to={item.url} className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-2">
+                          <item.icon className="h-4 w-4" />
+                          {!collapsed && <span>{item.title}</span>}
+                        </span>
+                        {!collapsed && typeof item.badge === "number" && item.badge > 0 && (
+                          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
+                            {item.badge}
+                          </span>
+                        )}
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

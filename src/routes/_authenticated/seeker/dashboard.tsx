@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Briefcase, FileText, Compass, MessageSquareQuote, BookOpen, Mic, GraduationCap, ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { RESPONSES_UPDATED_EVENT, getUnreadCount } from "@/lib/responses-store";
+import { Sparkles, Briefcase, FileText, Compass, MessageSquareQuote, BookOpen, Mic, GraduationCap, MessageSquare, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/seeker/dashboard")({
   component: SeekerDashboard,
@@ -12,6 +15,18 @@ export const Route = createFileRoute("/_authenticated/seeker/dashboard")({
 
 function SeekerDashboard() {
   const { profile, user } = useAuth();
+  const [unreadResponses, setUnreadResponses] = useState(0);
+
+  useEffect(() => {
+    setUnreadResponses(getUnreadCount("seeker"));
+    const sync = () => setUnreadResponses(getUnreadCount("seeker"));
+    window.addEventListener(RESPONSES_UPDATED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(RESPONSES_UPDATED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   const { data: stats } = useQuery({
     queryKey: ["seeker-stats", user?.id],
@@ -111,6 +126,31 @@ function SeekerDashboard() {
           />
         </div>
       </div>
+
+      <Card className="flex flex-col items-start gap-4 p-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-start gap-4">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
+            <MessageSquare className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-bold">Recruiter Responses</h2>
+              {unreadResponses > 0 && (
+                <Badge className="text-xs">{unreadResponses} unread</Badge>
+              )}
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">
+              View application status updates and reply directly to recruiters.
+            </p>
+          </div>
+        </div>
+        <Button asChild variant="outline">
+          <Link to="/seeker/responses">
+            Open Responses
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Button>
+      </Card>
     </div>
   );
 }
