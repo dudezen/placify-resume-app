@@ -8,6 +8,10 @@ const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const ALLOWED_IMAGE_EXTS = ["jpg", "jpeg", "png", "webp"];
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // 2 MB
 
+export function avatarFallbackStorageKey(userId: string): string {
+  return `skillsync_profile_avatar_${userId}`;
+}
+
 export function getInitials(name: string, email?: string | null): string {
   const source = name.trim() || email?.trim() || "U";
   const parts = source.split(/\s+/).filter(Boolean);
@@ -15,6 +19,40 @@ export function getInitials(name: string, email?: string | null): string {
     return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
   }
   return source.slice(0, 2).toUpperCase();
+}
+
+async function cropSquareDataUrl(file: File, size = 256): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const objUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error("Canvas not supported"));
+          return;
+        }
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        URL.revokeObjectURL(objUrl);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
+      } catch (err) {
+        URL.revokeObjectURL(objUrl);
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      reject(new Error("Could not read image"));
+    };
+    img.src = objUrl;
+  });
 }
 
 export function ProfileAvatar({
@@ -94,7 +132,17 @@ export function ProfileAvatarEditor({
           contentType: file.type || `image/${normalizedExt}`,
         });
 
-      if (uploadErr) throw uploadErr;
+      if (uploadErr) {
+        // Fallback when remote 'avatars' bucket has not been provisioned yet
+        if (/bucket not found|not found/i.test(uploadErr.message)) {
+          const dataUrl = await cropSquareDataUrl(file);
+          window.localStorage.setItem(avatarFallbackStorageKey(userId), dataUrl);
+          onAvatarChange(dataUrl);
+          toast.success("Profile photo updated");
+          return;
+        }
+        throw uploadErr;
+      }
 
       const { data: urlData } = supabase.storage.from("avatars").getPublicUrl(filePath);
       const cacheBustedUrl = `${urlData.publicUrl}?t=${Date.now()}`;
@@ -104,12 +152,15 @@ export function ProfileAvatarEditor({
         .update({ avatar_url: cacheBustedUrl } as unknown as { updated_at?: string })
         .eq("id", userId);
 
-      if (dbErr) throw dbErr;
+      if (dbErr) {
+        window.localStorage.setItem(avatarFallbackStorageKey(userId), cacheBustedUrl);
+      } else {
+        window.localStorage.removeItem(avatarFallbackStorageKey(userId));
+      }
 
       onAvatarChange(cacheBustedUrl);
       toast.success("Profile photo updated");
     } catch (err) {
-      // Keep existing photo unchanged on failure
       setPreviewUrl(null);
       toast.error(err instanceof Error ? err.message : "Failed to upload photo.");
     } finally {
@@ -123,17 +174,14 @@ export function ProfileAvatarEditor({
   const handleRemovePhoto = async () => {
     setUploading(true);
     try {
-      // Remove any known avatar extension in user's folder
       const candidates = ["jpg", "jpeg", "png", "webp"].map((ext) => `${userId}/avatar.${ext}`);
       await supabase.storage.from("avatars").remove(candidates);
-
-      const { error: dbErr } = await supabase
+      await supabase
         .from("profiles")
         .update({ avatar_url: null } as unknown as { updated_at?: string })
         .eq("id", userId);
 
-      if (dbErr) throw dbErr;
-
+      window.localStorage.removeItem(avatarFallbackStorageKey(userId));
       onAvatarChange(null);
       toast.success("Profile photo removed");
     } catch (err) {

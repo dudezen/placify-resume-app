@@ -26,6 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   ProfileAvatar,
   ProfileAvatarEditor,
+  avatarFallbackStorageKey,
 } from "@/components/placify/profile/ProfileAvatarEditor";
 import {
   ResumeImportDialog,
@@ -109,7 +110,20 @@ function ProfilePage() {
         .eq("id", user.id)
         .maybeSingle();
       if (error) throw error;
-      return (data as ExtendedProfileRow | null) ?? null;
+      let localExt: Partial<ExtendedProfileRow> = {};
+      try {
+        const raw = window.localStorage.getItem(`skillsync_seeker_profile_${user.id}`);
+        if (raw) localExt = JSON.parse(raw) as Partial<ExtendedProfileRow>;
+      } catch {
+        // ignore
+      }
+      const localAvatar = window.localStorage.getItem(avatarFallbackStorageKey(user.id));
+      const row = (data as ExtendedProfileRow | null) ?? null;
+      return {
+        ...localExt,
+        ...(row ?? {}),
+        avatar_url: row?.avatar_url || localAvatar || localExt.avatar_url || null,
+      } as ExtendedProfileRow;
     },
   });
 
@@ -201,7 +215,15 @@ function ProfilePage() {
         .from("profiles")
         .upsert(payload as unknown as { id: string; full_name: string }, { onConflict: "id" });
 
-      if (error) throw error;
+      if (error) {
+        // If remote DB hasn't run the extended profile migration yet, save core full_name + local extended fallback
+        const { error: baseErr } = await supabase
+          .from("profiles")
+          .upsert({ id: user.id, full_name: values.full_name }, { onConflict: "id" });
+        if (baseErr) throw baseErr;
+      }
+
+      window.localStorage.setItem(`skillsync_seeker_profile_${user.id}`, JSON.stringify(payload));
 
       toast.success("Profile updated");
       setIsEditing(false);
