@@ -102,7 +102,7 @@ function RecruiterDashboard() {
           </div>
         </div>
         <Button asChild variant="outline">
-          <Link to="/recruiter/responses">
+          <Link to="/recruiter/responses" search={{ thread: undefined }}>
             Open Responses
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>

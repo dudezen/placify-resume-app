@@ -18,7 +18,7 @@ export default defineConfig({
         name: "bridge-rolldown-to-rollup",
         configResolved(config) {
           for (const env of Object.values(config.environments)) {
-            const build = env.build as Record<string, unknown>;
+            const build = env.build as unknown as Record<string, unknown>;
             const rolldown = build.rolldownOptions as Record<string, unknown> | undefined;
             const rollup = (build.rollupOptions ??= {}) as Record<string, unknown>;
             if (rolldown?.input && !rollup.input) {

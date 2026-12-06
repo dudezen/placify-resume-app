@@ -121,7 +121,10 @@ function Applicants() {
             onValueChange={(v) =>
               navigate({
                 to: "/recruiter/applicants",
-                search: v === "all" ? {} : { job: v },
+                search: (prev) => ({
+                  ...prev,
+                  job: v === "all" ? undefined : v,
+                }),
               })
             }
           >
