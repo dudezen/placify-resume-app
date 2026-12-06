@@ -9,39 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as SignupRouteImport } from './routes/signup'
-import { Route as AuthenticatedRecruiterRouteImport } from './routes/_authenticated/recruiter'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedSeekerRouteImport } from './routes/_authenticated/seeker'
-import { Route as AuthenticatedRecruiterAnalyzerRouteImport } from './routes/_authenticated/recruiter/analyzer'
-import { Route as AuthenticatedRecruiterApplicantsRouteImport } from './routes/_authenticated/recruiter/applicants'
-import { Route as AuthenticatedRecruiterDashboardRouteImport } from './routes/_authenticated/recruiter/dashboard'
-import { Route as AuthenticatedRecruiterJobsRouteImport } from './routes/_authenticated/recruiter/jobs'
-import { Route as AuthenticatedRecruiterPostJobRouteImport } from './routes/_authenticated/recruiter/post-job'
-import { Route as AuthenticatedRecruiterResponsesRouteImport } from './routes/_authenticated/recruiter/responses'
-import { Route as AuthenticatedRecruiterSettingsRouteImport } from './routes/_authenticated/recruiter/settings'
-import { Route as AuthenticatedSeekerAnalyzerRouteImport } from './routes/_authenticated/seeker/analyzer'
-import { Route as AuthenticatedSeekerAptitudeRouteImport } from './routes/_authenticated/seeker/aptitude'
-import { Route as AuthenticatedSeekerCoreNotesRouteImport } from './routes/_authenticated/seeker/core-notes'
-import { Route as AuthenticatedSeekerDashboardRouteImport } from './routes/_authenticated/seeker/dashboard'
-import { Route as AuthenticatedSeekerMockInterviewRouteImport } from './routes/_authenticated/seeker/mock-interview'
-import { Route as AuthenticatedSeekerProfileRouteImport } from './routes/_authenticated/seeker/profile'
-import { Route as AuthenticatedSeekerResponsesRouteImport } from './routes/_authenticated/seeker/responses'
-import { Route as AuthenticatedSeekerResumeQuestionsRouteImport } from './routes/_authenticated/seeker/resume-questions'
-import { Route as AuthenticatedSeekerResumesRouteImport } from './routes/_authenticated/seeker/resumes'
+import { Route as AuthenticatedRecruiterRouteImport } from './routes/_authenticated/recruiter'
 import { Route as AuthenticatedSeekerRoadmapsRouteImport } from './routes/_authenticated/seeker/roadmaps'
+import { Route as AuthenticatedSeekerResumesRouteImport } from './routes/_authenticated/seeker/resumes'
+import { Route as AuthenticatedSeekerResumeQuestionsRouteImport } from './routes/_authenticated/seeker/resume-questions'
+import { Route as AuthenticatedSeekerResponsesRouteImport } from './routes/_authenticated/seeker/responses'
+import { Route as AuthenticatedSeekerProfileRouteImport } from './routes/_authenticated/seeker/profile'
+import { Route as AuthenticatedSeekerMockInterviewRouteImport } from './routes/_authenticated/seeker/mock-interview'
+import { Route as AuthenticatedSeekerDashboardRouteImport } from './routes/_authenticated/seeker/dashboard'
+import { Route as AuthenticatedSeekerCoreNotesRouteImport } from './routes/_authenticated/seeker/core-notes'
+import { Route as AuthenticatedSeekerAptitudeRouteImport } from './routes/_authenticated/seeker/aptitude'
+import { Route as AuthenticatedSeekerAnalyzerRouteImport } from './routes/_authenticated/seeker/analyzer'
+import { Route as AuthenticatedRecruiterSettingsRouteImport } from './routes/_authenticated/recruiter/settings'
+import { Route as AuthenticatedRecruiterResponsesRouteImport } from './routes/_authenticated/recruiter/responses'
+import { Route as AuthenticatedRecruiterPostJobRouteImport } from './routes/_authenticated/recruiter/post-job'
+import { Route as AuthenticatedRecruiterJobsRouteImport } from './routes/_authenticated/recruiter/jobs'
+import { Route as AuthenticatedRecruiterDashboardRouteImport } from './routes/_authenticated/recruiter/dashboard'
+import { Route as AuthenticatedRecruiterApplicantsRouteImport } from './routes/_authenticated/recruiter/applicants'
+import { Route as AuthenticatedRecruiterAnalyzerRouteImport } from './routes/_authenticated/recruiter/analyzer'
 import { Route as AuthenticatedSeekerJobsIndexRouteImport } from './routes/_authenticated/seeker/jobs.index'
 import { Route as AuthenticatedSeekerJobsJobIdRouteImport } from './routes/_authenticated/seeker/jobs.$jobId'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -49,109 +45,29 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRecruiterRoute = AuthenticatedRecruiterRouteImport.update({
-  id: '/recruiter',
-  path: '/recruiter',
-  getParentRoute: () => AuthenticatedRoute,
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedSeekerRoute = AuthenticatedSeekerRouteImport.update({
   id: '/seeker',
   path: '/seeker',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedRecruiterAnalyzerRoute =
-  AuthenticatedRecruiterAnalyzerRouteImport.update({
-    id: '/analyzer',
-    path: '/analyzer',
-    getParentRoute: () => AuthenticatedRecruiterRoute,
-  } as any)
-const AuthenticatedRecruiterApplicantsRoute =
-  AuthenticatedRecruiterApplicantsRouteImport.update({
-    id: '/applicants',
-    path: '/applicants',
-    getParentRoute: () => AuthenticatedRecruiterRoute,
-  } as any)
-const AuthenticatedRecruiterDashboardRoute =
-  AuthenticatedRecruiterDashboardRouteImport.update({
-    id: '/dashboard',
-    path: '/dashboard',
-    getParentRoute: () => AuthenticatedRecruiterRoute,
-  } as any)
-const AuthenticatedRecruiterJobsRoute =
-  AuthenticatedRecruiterJobsRouteImport.update({
-    id: '/jobs',
-    path: '/jobs',
-    getParentRoute: () => AuthenticatedRecruiterRoute,
-  } as any)
-const AuthenticatedRecruiterPostJobRoute =
-  AuthenticatedRecruiterPostJobRouteImport.update({
-    id: '/post-job',
-    path: '/post-job',
-    getParentRoute: () => AuthenticatedRecruiterRoute,
-  } as any)
-const AuthenticatedRecruiterResponsesRoute =
-  AuthenticatedRecruiterResponsesRouteImport.update({
-    id: '/responses',
-    path: '/responses',
-    getParentRoute: () => AuthenticatedRecruiterRoute,
-  } as any)
-const AuthenticatedRecruiterSettingsRoute =
-  AuthenticatedRecruiterSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthenticatedRecruiterRoute,
-  } as any)
-const AuthenticatedSeekerAnalyzerRoute =
-  AuthenticatedSeekerAnalyzerRouteImport.update({
-    id: '/analyzer',
-    path: '/analyzer',
-    getParentRoute: () => AuthenticatedSeekerRoute,
-  } as any)
-const AuthenticatedSeekerAptitudeRoute =
-  AuthenticatedSeekerAptitudeRouteImport.update({
-    id: '/aptitude',
-    path: '/aptitude',
-    getParentRoute: () => AuthenticatedSeekerRoute,
-  } as any)
-const AuthenticatedSeekerCoreNotesRoute =
-  AuthenticatedSeekerCoreNotesRouteImport.update({
-    id: '/core-notes',
-    path: '/core-notes',
-    getParentRoute: () => AuthenticatedSeekerRoute,
-  } as any)
-const AuthenticatedSeekerDashboardRoute =
-  AuthenticatedSeekerDashboardRouteImport.update({
-    id: '/dashboard',
-    path: '/dashboard',
-    getParentRoute: () => AuthenticatedSeekerRoute,
-  } as any)
-const AuthenticatedSeekerMockInterviewRoute =
-  AuthenticatedSeekerMockInterviewRouteImport.update({
-    id: '/mock-interview',
-    path: '/mock-interview',
-    getParentRoute: () => AuthenticatedSeekerRoute,
-  } as any)
-const AuthenticatedSeekerProfileRoute =
-  AuthenticatedSeekerProfileRouteImport.update({
-    id: '/profile',
-    path: '/profile',
-    getParentRoute: () => AuthenticatedSeekerRoute,
-  } as any)
-const AuthenticatedSeekerResponsesRoute =
-  AuthenticatedSeekerResponsesRouteImport.update({
-    id: '/responses',
-    path: '/responses',
-    getParentRoute: () => AuthenticatedSeekerRoute,
-  } as any)
-const AuthenticatedSeekerResumeQuestionsRoute =
-  AuthenticatedSeekerResumeQuestionsRouteImport.update({
-    id: '/resume-questions',
-    path: '/resume-questions',
+const AuthenticatedRecruiterRoute = AuthenticatedRecruiterRouteImport.update({
+  id: '/recruiter',
+  path: '/recruiter',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedSeekerRoadmapsRoute =
+  AuthenticatedSeekerRoadmapsRouteImport.update({
+    id: '/roadmaps',
+    path: '/roadmaps',
     getParentRoute: () => AuthenticatedSeekerRoute,
   } as any)
 const AuthenticatedSeekerResumesRoute =
@@ -160,11 +76,95 @@ const AuthenticatedSeekerResumesRoute =
     path: '/resumes',
     getParentRoute: () => AuthenticatedSeekerRoute,
   } as any)
-const AuthenticatedSeekerRoadmapsRoute =
-  AuthenticatedSeekerRoadmapsRouteImport.update({
-    id: '/roadmaps',
-    path: '/roadmaps',
+const AuthenticatedSeekerResumeQuestionsRoute =
+  AuthenticatedSeekerResumeQuestionsRouteImport.update({
+    id: '/resume-questions',
+    path: '/resume-questions',
     getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedSeekerResponsesRoute =
+  AuthenticatedSeekerResponsesRouteImport.update({
+    id: '/responses',
+    path: '/responses',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedSeekerProfileRoute =
+  AuthenticatedSeekerProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedSeekerMockInterviewRoute =
+  AuthenticatedSeekerMockInterviewRouteImport.update({
+    id: '/mock-interview',
+    path: '/mock-interview',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedSeekerDashboardRoute =
+  AuthenticatedSeekerDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedSeekerCoreNotesRoute =
+  AuthenticatedSeekerCoreNotesRouteImport.update({
+    id: '/core-notes',
+    path: '/core-notes',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedSeekerAptitudeRoute =
+  AuthenticatedSeekerAptitudeRouteImport.update({
+    id: '/aptitude',
+    path: '/aptitude',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedSeekerAnalyzerRoute =
+  AuthenticatedSeekerAnalyzerRouteImport.update({
+    id: '/analyzer',
+    path: '/analyzer',
+    getParentRoute: () => AuthenticatedSeekerRoute,
+  } as any)
+const AuthenticatedRecruiterSettingsRoute =
+  AuthenticatedRecruiterSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedRecruiterRoute,
+  } as any)
+const AuthenticatedRecruiterResponsesRoute =
+  AuthenticatedRecruiterResponsesRouteImport.update({
+    id: '/responses',
+    path: '/responses',
+    getParentRoute: () => AuthenticatedRecruiterRoute,
+  } as any)
+const AuthenticatedRecruiterPostJobRoute =
+  AuthenticatedRecruiterPostJobRouteImport.update({
+    id: '/post-job',
+    path: '/post-job',
+    getParentRoute: () => AuthenticatedRecruiterRoute,
+  } as any)
+const AuthenticatedRecruiterJobsRoute =
+  AuthenticatedRecruiterJobsRouteImport.update({
+    id: '/jobs',
+    path: '/jobs',
+    getParentRoute: () => AuthenticatedRecruiterRoute,
+  } as any)
+const AuthenticatedRecruiterDashboardRoute =
+  AuthenticatedRecruiterDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedRecruiterRoute,
+  } as any)
+const AuthenticatedRecruiterApplicantsRoute =
+  AuthenticatedRecruiterApplicantsRouteImport.update({
+    id: '/applicants',
+    path: '/applicants',
+    getParentRoute: () => AuthenticatedRecruiterRoute,
+  } as any)
+const AuthenticatedRecruiterAnalyzerRoute =
+  AuthenticatedRecruiterAnalyzerRouteImport.update({
+    id: '/analyzer',
+    path: '/analyzer',
+    getParentRoute: () => AuthenticatedRecruiterRoute,
   } as any)
 const AuthenticatedSeekerJobsIndexRoute =
   AuthenticatedSeekerJobsIndexRouteImport.update({
@@ -350,18 +350,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -371,19 +364,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/recruiter': {
-      id: '/_authenticated/recruiter'
-      path: '/recruiter'
-      fullPath: '/recruiter'
-      preLoaderRoute: typeof AuthenticatedRecruiterRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/seeker': {
       id: '/_authenticated/seeker'
@@ -392,109 +385,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSeekerRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/recruiter/analyzer': {
-      id: '/_authenticated/recruiter/analyzer'
-      path: '/analyzer'
-      fullPath: '/recruiter/analyzer'
-      preLoaderRoute: typeof AuthenticatedRecruiterAnalyzerRouteImport
-      parentRoute: typeof AuthenticatedRecruiterRoute
+    '/_authenticated/recruiter': {
+      id: '/_authenticated/recruiter'
+      path: '/recruiter'
+      fullPath: '/recruiter'
+      preLoaderRoute: typeof AuthenticatedRecruiterRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/recruiter/applicants': {
-      id: '/_authenticated/recruiter/applicants'
-      path: '/applicants'
-      fullPath: '/recruiter/applicants'
-      preLoaderRoute: typeof AuthenticatedRecruiterApplicantsRouteImport
-      parentRoute: typeof AuthenticatedRecruiterRoute
-    }
-    '/_authenticated/recruiter/dashboard': {
-      id: '/_authenticated/recruiter/dashboard'
-      path: '/dashboard'
-      fullPath: '/recruiter/dashboard'
-      preLoaderRoute: typeof AuthenticatedRecruiterDashboardRouteImport
-      parentRoute: typeof AuthenticatedRecruiterRoute
-    }
-    '/_authenticated/recruiter/jobs': {
-      id: '/_authenticated/recruiter/jobs'
-      path: '/jobs'
-      fullPath: '/recruiter/jobs'
-      preLoaderRoute: typeof AuthenticatedRecruiterJobsRouteImport
-      parentRoute: typeof AuthenticatedRecruiterRoute
-    }
-    '/_authenticated/recruiter/post-job': {
-      id: '/_authenticated/recruiter/post-job'
-      path: '/post-job'
-      fullPath: '/recruiter/post-job'
-      preLoaderRoute: typeof AuthenticatedRecruiterPostJobRouteImport
-      parentRoute: typeof AuthenticatedRecruiterRoute
-    }
-    '/_authenticated/recruiter/responses': {
-      id: '/_authenticated/recruiter/responses'
-      path: '/responses'
-      fullPath: '/recruiter/responses'
-      preLoaderRoute: typeof AuthenticatedRecruiterResponsesRouteImport
-      parentRoute: typeof AuthenticatedRecruiterRoute
-    }
-    '/_authenticated/recruiter/settings': {
-      id: '/_authenticated/recruiter/settings'
-      path: '/settings'
-      fullPath: '/recruiter/settings'
-      preLoaderRoute: typeof AuthenticatedRecruiterSettingsRouteImport
-      parentRoute: typeof AuthenticatedRecruiterRoute
-    }
-    '/_authenticated/seeker/analyzer': {
-      id: '/_authenticated/seeker/analyzer'
-      path: '/analyzer'
-      fullPath: '/seeker/analyzer'
-      preLoaderRoute: typeof AuthenticatedSeekerAnalyzerRouteImport
-      parentRoute: typeof AuthenticatedSeekerRoute
-    }
-    '/_authenticated/seeker/aptitude': {
-      id: '/_authenticated/seeker/aptitude'
-      path: '/aptitude'
-      fullPath: '/seeker/aptitude'
-      preLoaderRoute: typeof AuthenticatedSeekerAptitudeRouteImport
-      parentRoute: typeof AuthenticatedSeekerRoute
-    }
-    '/_authenticated/seeker/core-notes': {
-      id: '/_authenticated/seeker/core-notes'
-      path: '/core-notes'
-      fullPath: '/seeker/core-notes'
-      preLoaderRoute: typeof AuthenticatedSeekerCoreNotesRouteImport
-      parentRoute: typeof AuthenticatedSeekerRoute
-    }
-    '/_authenticated/seeker/dashboard': {
-      id: '/_authenticated/seeker/dashboard'
-      path: '/dashboard'
-      fullPath: '/seeker/dashboard'
-      preLoaderRoute: typeof AuthenticatedSeekerDashboardRouteImport
-      parentRoute: typeof AuthenticatedSeekerRoute
-    }
-    '/_authenticated/seeker/mock-interview': {
-      id: '/_authenticated/seeker/mock-interview'
-      path: '/mock-interview'
-      fullPath: '/seeker/mock-interview'
-      preLoaderRoute: typeof AuthenticatedSeekerMockInterviewRouteImport
-      parentRoute: typeof AuthenticatedSeekerRoute
-    }
-    '/_authenticated/seeker/profile': {
-      id: '/_authenticated/seeker/profile'
-      path: '/profile'
-      fullPath: '/seeker/profile'
-      preLoaderRoute: typeof AuthenticatedSeekerProfileRouteImport
-      parentRoute: typeof AuthenticatedSeekerRoute
-    }
-    '/_authenticated/seeker/responses': {
-      id: '/_authenticated/seeker/responses'
-      path: '/responses'
-      fullPath: '/seeker/responses'
-      preLoaderRoute: typeof AuthenticatedSeekerResponsesRouteImport
-      parentRoute: typeof AuthenticatedSeekerRoute
-    }
-    '/_authenticated/seeker/resume-questions': {
-      id: '/_authenticated/seeker/resume-questions'
-      path: '/resume-questions'
-      fullPath: '/seeker/resume-questions'
-      preLoaderRoute: typeof AuthenticatedSeekerResumeQuestionsRouteImport
+    '/_authenticated/seeker/roadmaps': {
+      id: '/_authenticated/seeker/roadmaps'
+      path: '/roadmaps'
+      fullPath: '/seeker/roadmaps'
+      preLoaderRoute: typeof AuthenticatedSeekerRoadmapsRouteImport
       parentRoute: typeof AuthenticatedSeekerRoute
     }
     '/_authenticated/seeker/resumes': {
@@ -504,12 +406,110 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSeekerResumesRouteImport
       parentRoute: typeof AuthenticatedSeekerRoute
     }
-    '/_authenticated/seeker/roadmaps': {
-      id: '/_authenticated/seeker/roadmaps'
-      path: '/roadmaps'
-      fullPath: '/seeker/roadmaps'
-      preLoaderRoute: typeof AuthenticatedSeekerRoadmapsRouteImport
+    '/_authenticated/seeker/resume-questions': {
+      id: '/_authenticated/seeker/resume-questions'
+      path: '/resume-questions'
+      fullPath: '/seeker/resume-questions'
+      preLoaderRoute: typeof AuthenticatedSeekerResumeQuestionsRouteImport
       parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/seeker/responses': {
+      id: '/_authenticated/seeker/responses'
+      path: '/responses'
+      fullPath: '/seeker/responses'
+      preLoaderRoute: typeof AuthenticatedSeekerResponsesRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/seeker/profile': {
+      id: '/_authenticated/seeker/profile'
+      path: '/profile'
+      fullPath: '/seeker/profile'
+      preLoaderRoute: typeof AuthenticatedSeekerProfileRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/seeker/mock-interview': {
+      id: '/_authenticated/seeker/mock-interview'
+      path: '/mock-interview'
+      fullPath: '/seeker/mock-interview'
+      preLoaderRoute: typeof AuthenticatedSeekerMockInterviewRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/seeker/dashboard': {
+      id: '/_authenticated/seeker/dashboard'
+      path: '/dashboard'
+      fullPath: '/seeker/dashboard'
+      preLoaderRoute: typeof AuthenticatedSeekerDashboardRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/seeker/core-notes': {
+      id: '/_authenticated/seeker/core-notes'
+      path: '/core-notes'
+      fullPath: '/seeker/core-notes'
+      preLoaderRoute: typeof AuthenticatedSeekerCoreNotesRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/seeker/aptitude': {
+      id: '/_authenticated/seeker/aptitude'
+      path: '/aptitude'
+      fullPath: '/seeker/aptitude'
+      preLoaderRoute: typeof AuthenticatedSeekerAptitudeRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/seeker/analyzer': {
+      id: '/_authenticated/seeker/analyzer'
+      path: '/analyzer'
+      fullPath: '/seeker/analyzer'
+      preLoaderRoute: typeof AuthenticatedSeekerAnalyzerRouteImport
+      parentRoute: typeof AuthenticatedSeekerRoute
+    }
+    '/_authenticated/recruiter/settings': {
+      id: '/_authenticated/recruiter/settings'
+      path: '/settings'
+      fullPath: '/recruiter/settings'
+      preLoaderRoute: typeof AuthenticatedRecruiterSettingsRouteImport
+      parentRoute: typeof AuthenticatedRecruiterRoute
+    }
+    '/_authenticated/recruiter/responses': {
+      id: '/_authenticated/recruiter/responses'
+      path: '/responses'
+      fullPath: '/recruiter/responses'
+      preLoaderRoute: typeof AuthenticatedRecruiterResponsesRouteImport
+      parentRoute: typeof AuthenticatedRecruiterRoute
+    }
+    '/_authenticated/recruiter/post-job': {
+      id: '/_authenticated/recruiter/post-job'
+      path: '/post-job'
+      fullPath: '/recruiter/post-job'
+      preLoaderRoute: typeof AuthenticatedRecruiterPostJobRouteImport
+      parentRoute: typeof AuthenticatedRecruiterRoute
+    }
+    '/_authenticated/recruiter/jobs': {
+      id: '/_authenticated/recruiter/jobs'
+      path: '/jobs'
+      fullPath: '/recruiter/jobs'
+      preLoaderRoute: typeof AuthenticatedRecruiterJobsRouteImport
+      parentRoute: typeof AuthenticatedRecruiterRoute
+    }
+    '/_authenticated/recruiter/dashboard': {
+      id: '/_authenticated/recruiter/dashboard'
+      path: '/dashboard'
+      fullPath: '/recruiter/dashboard'
+      preLoaderRoute: typeof AuthenticatedRecruiterDashboardRouteImport
+      parentRoute: typeof AuthenticatedRecruiterRoute
+    }
+    '/_authenticated/recruiter/applicants': {
+      id: '/_authenticated/recruiter/applicants'
+      path: '/applicants'
+      fullPath: '/recruiter/applicants'
+      preLoaderRoute: typeof AuthenticatedRecruiterApplicantsRouteImport
+      parentRoute: typeof AuthenticatedRecruiterRoute
+    }
+    '/_authenticated/recruiter/analyzer': {
+      id: '/_authenticated/recruiter/analyzer'
+      path: '/analyzer'
+      fullPath: '/recruiter/analyzer'
+      preLoaderRoute: typeof AuthenticatedRecruiterAnalyzerRouteImport
+      parentRoute: typeof AuthenticatedRecruiterRoute
     }
     '/_authenticated/seeker/jobs/': {
       id: '/_authenticated/seeker/jobs/'
