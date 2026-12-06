@@ -208,7 +208,6 @@ export function UploadForm({ onResult }: Props) {
           type="submit"
           disabled={loading || extracting}
           size="lg"
-          variant="matcha"
           className="w-full shadow-[var(--shadow-soft)]"
         >
           {loading ? (
