@@ -54,11 +54,11 @@ function AppSidebar({ items, groupLabel }: { items: NavItem[]; groupLabel: strin
   return (
     <Sidebar collapsible="icon">
       <SidebarContent>
-        <div className="flex items-center gap-2 px-3 py-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[image:var(--gradient-primary)]">
-            <Brain className="h-4 w-4 text-primary-foreground" />
+        <div className="flex items-center gap-2.5 px-3 py-4">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B9C44A] text-[#2E1A2B]">
+            <Brain className="h-4 w-4" />
           </div>
-          {!collapsed && <span className="font-bold tracking-tight">Skill Sync</span>}
+          {!collapsed && <span className="font-serif text-base font-bold tracking-tight">Skill Sync</span>}
         </div>
         <SidebarGroup>
           <SidebarGroupLabel>{groupLabel}</SidebarGroupLabel>

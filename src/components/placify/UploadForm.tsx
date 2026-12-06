@@ -208,7 +208,8 @@ export function UploadForm({ onResult }: Props) {
           type="submit"
           disabled={loading || extracting}
           size="lg"
-          className="w-full bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-elegant)] hover:opacity-95"
+          variant="matcha"
+          className="w-full shadow-[var(--shadow-soft)]"
         >
           {loading ? (
             <>

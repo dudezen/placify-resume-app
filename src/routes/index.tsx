@@ -55,27 +55,32 @@ function Landing() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b bg-[image:var(--gradient-soft)]">
-        <div className="mx-auto max-w-5xl px-6 py-20 text-center md:py-28">
-          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border bg-card/60 px-3 py-1 text-xs text-muted-foreground">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
+      <section className="relative overflow-hidden border-b border-[#5B2A4E]/30 bg-[#2E1A2B] text-[#F5F2EB]">
+        <div className="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
+          <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-[#DDE3A0]/30 bg-[#5B2A4E]/60 px-3.5 py-1 text-xs font-medium text-[#DDE3A0]">
+            <Sparkles className="h-3.5 w-3.5 text-[#B9C44A]" />
             AI-powered recruitment for the next generation
           </div>
-          <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+          <h1 className="text-4xl font-bold tracking-tight text-[#F5F2EB] md:text-6xl">
             Find your perfect match.<br />
-            <span className="bg-[image:var(--gradient-primary)] bg-clip-text text-transparent">
+            <span className="italic text-[#B9C44A]">
               For seekers and recruiters.
             </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-[#F5F2EB]/80">
             Skill Sync AI brings resume parsing, ATS scoring, intelligent job matching, recruiter
             insights, and personalized career roadmaps into one platform.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button size="lg" asChild>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Button size="lg" variant="matcha" asChild>
               <Link to="/signup">Get started free</Link>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-[#DDE3A0]/50 text-[#F5F2EB] hover:bg-[#5B2A4E] hover:text-[#F5F2EB]"
+              asChild
+            >
               <Link to="/login">I already have an account</Link>
             </Button>
           </div>
@@ -181,8 +186,8 @@ function Landing() {
         </div>
       </section>
 
-      <footer className="border-t bg-muted/20">
-        <div className="mx-auto max-w-6xl px-6 py-8 text-center text-xs text-muted-foreground">
+      <footer className="border-t border-[#5B2A4E]/30 bg-[#2E1A2B] text-[#F5F2EB]/75">
+        <div className="mx-auto max-w-6xl px-6 py-8 text-center text-xs">
           © {new Date().getFullYear()} Skill Sync AI · AI-powered recruitment and career growth
         </div>
       </footer>
@@ -203,7 +208,7 @@ function RoleCard({
 }) {
   return (
     <div className="group rounded-2xl border bg-card p-8 shadow-[var(--shadow-soft)] transition-all hover:-translate-y-1 hover:shadow-lg">
-      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[image:var(--gradient-primary)] text-primary-foreground">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#2E1A2B] text-[#B9C44A]">
         {icon}
       </div>
       <h3 className="text-xl font-bold">{title}</h3>

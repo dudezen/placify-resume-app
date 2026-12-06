@@ -65,10 +65,10 @@ function Overview({ data }: { data: Analysis }) {
 
   const statusOf = (g: { in_resume: boolean; required: boolean }) => {
     if (g.in_resume && g.required)
-      return { label: "Matched", cls: "bg-[oklch(0.65_0.15_155/0.15)] text-[oklch(0.45_0.12_155)] border-[oklch(0.65_0.15_155/0.3)]" };
+      return { label: "Matched", cls: "bg-[#DDE3A0]/60 text-[#2E1A2B] border-[#B9C44A]" };
     if (!g.in_resume && g.required)
       return { label: "Missing", cls: "bg-destructive/10 text-destructive border-destructive/30" };
-    return { label: "Bonus", cls: "bg-accent text-accent-foreground border-border" };
+    return { label: "Bonus", cls: "bg-[#5B2A4E]/10 text-[#5B2A4E] border-[#5B2A4E]/25" };
   };
 
   return (
