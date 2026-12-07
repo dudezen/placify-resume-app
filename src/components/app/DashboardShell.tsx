@@ -37,9 +37,9 @@ export function DashboardShell({
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
         <AppSidebar items={items} groupLabel={groupLabel} />
-        <div className="flex flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           <TopBar />
-          <main className="flex-1 p-6">{children}</main>
+          <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
         </div>
       </div>
     </SidebarProvider>
@@ -68,14 +68,26 @@ function AppSidebar({ items, groupLabel }: { items: NavItem[]; groupLabel: strin
                 const active = currentPath === item.url || currentPath.startsWith(item.url + "/");
                 return (
                   <SidebarMenuItem key={item.url}>
-                    <SidebarMenuButton asChild isActive={active}>
-                      <Link to={item.url} className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-2">
-                          <item.icon className="h-4 w-4" />
-                          {!collapsed && <span>{item.title}</span>}
+                    <SidebarMenuButton
+                      asChild
+                      isActive={active}
+                      tooltip={item.title}
+                      className="h-9"
+                    >
+                      <Link
+                        to={item.url}
+                        className={`flex w-full min-w-0 items-center gap-2.5 ${
+                          collapsed ? "justify-center" : "justify-between"
+                        }`}
+                      >
+                        <span className="flex min-w-0 flex-1 items-center gap-2.5">
+                          <item.icon className="h-4 w-4 shrink-0" />
+                          {!collapsed && (
+                            <span className="truncate whitespace-nowrap">{item.title}</span>
+                          )}
                         </span>
                         {!collapsed && typeof item.badge === "number" && item.badge > 0 && (
-                          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
+                          <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
                             {item.badge}
                           </span>
                         )}
@@ -103,18 +115,18 @@ function TopBar() {
   };
 
   return (
-    <header className="flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur">
-      <div className="flex items-center gap-2">
-        <SidebarTrigger />
-        <div className="text-sm">
-          <span className="text-muted-foreground">Signed in as </span>
+    <header className="flex h-14 min-w-0 items-center justify-between gap-3 border-b bg-background/80 px-4 backdrop-blur">
+      <div className="flex min-w-0 items-center gap-2">
+        <SidebarTrigger className="shrink-0" />
+        <div className="min-w-0 truncate text-sm">
+          <span className="hidden text-muted-foreground sm:inline">Signed in as </span>
           <span className="font-medium">{profile?.full_name || "User"}</span>
           {profile?.company_name && (
-            <span className="text-muted-foreground"> · {profile.company_name}</span>
+            <span className="hidden text-muted-foreground sm:inline"> · {profile.company_name}</span>
           )}
         </div>
       </div>
-      <Button variant="ghost" size="sm" onClick={handleSignOut}>
+      <Button variant="ghost" size="sm" className="shrink-0" onClick={handleSignOut}>
         <LogOut className="mr-2 h-4 w-4" />
         Logout
       </Button>

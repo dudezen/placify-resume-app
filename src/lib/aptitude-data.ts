@@ -473,6 +473,9 @@ export interface AptitudeAttemptSummary {
   total: number;
   accuracy: number;
   timed: boolean;
+  timeTaken?: number | null;
+  questions?: AptitudeQuestion[];
+  answers?: Record<string, number>;
 }
 
 export function loadAptitudeHistory(): AptitudeAttemptSummary[] {

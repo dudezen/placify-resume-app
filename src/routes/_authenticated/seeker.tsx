@@ -36,20 +36,24 @@ export const Route = createFileRoute("/_authenticated/seeker")({
 });
 
 function SeekerLayout() {
-  const { profile, loading } = useAuth();
+  const { user, profile, loading } = useAuth();
   const navigate = useNavigate();
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
-    setUnreadCount(getUnreadCount("seeker"));
-    const sync = () => setUnreadCount(getUnreadCount("seeker"));
+    if (!user) {
+      setUnreadCount(0);
+      return;
+    }
+    setUnreadCount(getUnreadCount("seeker", user.id));
+    const sync = () => setUnreadCount(getUnreadCount("seeker", user.id));
     window.addEventListener(RESPONSES_UPDATED_EVENT, sync);
     window.addEventListener("storage", sync);
     return () => {
       window.removeEventListener(RESPONSES_UPDATED_EVENT, sync);
       window.removeEventListener("storage", sync);
     };
-  }, []);
+  }, [user?.id]);
 
   useEffect(() => {
     if (!loading && profile && profile.role !== "seeker") {

@@ -7,7 +7,18 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { RESPONSES_UPDATED_EVENT, getUnreadCount } from "@/lib/responses-store";
-import { Sparkles, Briefcase, FileText, Compass, MessageSquareQuote, BookOpen, Mic, GraduationCap, MessageSquare, ArrowRight } from "lucide-react";
+import type { Analysis } from "@/lib/analyze.functions";
+import { Sparkles, Briefcase, FileText, Compass, MessageSquareQuote, BookOpen, Mic, GraduationCap, MessageSquare, ArrowRight, Calendar } from "lucide-react";
+
+interface DashboardApplicationRow {
+  id: string;
+  job_id: string;
+  status: string;
+  match_score: number | null;
+  created_at: string;
+  analysis: Analysis | null;
+  jobs: { id: string; title: string; company: string } | null;
+}
 
 export const Route = createFileRoute("/_authenticated/seeker/dashboard")({
   component: SeekerDashboard,
@@ -18,15 +29,19 @@ function SeekerDashboard() {
   const [unreadResponses, setUnreadResponses] = useState(0);
 
   useEffect(() => {
-    setUnreadResponses(getUnreadCount("seeker"));
-    const sync = () => setUnreadResponses(getUnreadCount("seeker"));
+    if (!user) {
+      setUnreadResponses(0);
+      return;
+    }
+    setUnreadResponses(getUnreadCount("seeker", user.id));
+    const sync = () => setUnreadResponses(getUnreadCount("seeker", user.id));
     window.addEventListener(RESPONSES_UPDATED_EVENT, sync);
     window.addEventListener("storage", sync);
     return () => {
       window.removeEventListener(RESPONSES_UPDATED_EVENT, sync);
       window.removeEventListener("storage", sync);
     };
-  }, []);
+  }, [user?.id]);
 
   const { data: stats } = useQuery({
     queryKey: ["seeker-stats", user?.id],
@@ -34,11 +49,28 @@ function SeekerDashboard() {
     queryFn: async () => {
       const [r, a] = await Promise.all([
         supabase.from("resumes").select("id", { count: "exact", head: true }),
-        supabase.from("applications").select("id", { count: "exact", head: true }),
+        supabase
+          .from("applications")
+          .select("id, job_id, status, match_score, created_at, analysis, jobs(id, title, company)")
+          .eq("seeker_id", user!.id)
+          .order("created_at", { ascending: false }),
       ]);
-      return { resumes: r.count ?? 0, applications: a.count ?? 0 };
+      const apps = (a.data ?? []) as unknown as DashboardApplicationRow[];
+      return {
+        resumes: r.count ?? 0,
+        applications: apps.length,
+        appliedList: apps,
+      };
     },
   });
+
+  const appliedList = stats?.appliedList ?? [];
+  const latestRoadmapApp = appliedList.find(
+    (app) => Array.isArray(app.analysis?.career_roadmap) && app.analysis.career_roadmap.length > 0,
+  );
+  const latestRoadmapSteps = latestRoadmapApp?.analysis?.career_roadmap ?? [];
+  const latestMilestone =
+    latestRoadmapSteps.length > 0 ? latestRoadmapSteps[latestRoadmapSteps.length - 1] : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -68,6 +100,113 @@ function SeekerDashboard() {
           label="Roadmaps generated"
           value={String(stats?.applications ?? 0)}
         />
+      </div>
+
+      {/* Applied Jobs & Latest Roadmap Milestone */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card className="flex flex-col justify-between p-6">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Briefcase className="h-5 w-5 text-primary" />
+                <h2 className="text-lg font-bold">Applied Jobs</h2>
+              </div>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/seeker/jobs">Browse Jobs</Link>
+              </Button>
+            </div>
+
+            {appliedList.length === 0 ? (
+              <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+                You haven&apos;t applied to any jobs yet. Browse open roles to run a match and apply.
+              </p>
+            ) : (
+              <div className="divide-y">
+                {appliedList.slice(0, 5).map((app) => (
+                  <Link
+                    key={app.id}
+                    to="/seeker/jobs/$jobId"
+                    params={{ jobId: app.job_id }}
+                    className="flex items-center justify-between gap-3 py-3 transition-colors hover:bg-accent/20"
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-semibold">
+                        {app.jobs?.title || "Untitled Role"}
+                      </div>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <span>{app.jobs?.company || "Company"}</span>
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          {new Date(app.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {app.match_score != null && (
+                        <Badge variant="secondary" className="text-xs tabular-nums">
+                          {app.match_score}%
+                        </Badge>
+                      )}
+                      <Badge variant="outline" className="capitalize text-xs">
+                        {app.status}
+                      </Badge>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </Card>
+
+        <Card className="flex flex-col justify-between p-6">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Compass className="h-5 w-5 text-primary" />
+                <h2 className="text-lg font-bold">Latest Roadmap Milestone</h2>
+              </div>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/seeker/roadmaps">View all</Link>
+              </Button>
+            </div>
+
+            {latestMilestone && latestRoadmapApp ? (
+              <div className="space-y-3 rounded-xl border bg-accent/20 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {latestRoadmapApp.jobs?.title || "Target Role"}
+                    {latestRoadmapApp.jobs?.company ? ` · ${latestRoadmapApp.jobs.company}` : ""}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <Badge variant="secondary" className="capitalize text-xs">
+                      {latestMilestone.priority}
+                    </Badge>
+                    <Badge variant="outline" className="text-xs">
+                      {latestMilestone.time_to_ready}
+                    </Badge>
+                  </div>
+                </div>
+                <div className="text-base font-semibold">{latestMilestone.skill}</div>
+                <p className="text-sm text-muted-foreground">{latestMilestone.why_it_matters}</p>
+                {latestMilestone.phases?.length > 0 && (
+                  <div className="rounded-lg border bg-background/70 p-2.5 text-xs">
+                    <span className="font-semibold">
+                      Latest Phase ({latestMilestone.phases[latestMilestone.phases.length - 1].name}):{" "}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {latestMilestone.phases[latestMilestone.phases.length - 1].description}
+                    </span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+                No career roadmap milestones yet. Match a resume to a job to generate your roadmap.
+              </p>
+            )}
+          </div>
+        </Card>
       </div>
 
       <Card className="flex flex-col items-start gap-4 overflow-hidden bg-[image:var(--gradient-soft)] p-8 md:flex-row md:items-center md:justify-between">

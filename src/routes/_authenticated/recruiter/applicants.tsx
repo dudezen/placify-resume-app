@@ -165,7 +165,12 @@ function Applicants() {
               onStatus={(s) => updateStatus(a.id, s)}
               onDownload={() => a.resume?.file_path && downloadResume(a.resume.file_path)}
               onMessage={() => {
+                if (!user) return;
                 const thread = ensureThreadForApplicant({
+                  recruiterId: user.id,
+                  seekerId: a.seeker_id,
+                  jobId: a.job_id,
+                  applicationId: a.id,
                   candidateName: a.seeker?.full_name || "Candidate",
                   jobTitle: a.job?.title || "Open Role",
                   companyName: profile?.company_name || "Skill Sync Partner",

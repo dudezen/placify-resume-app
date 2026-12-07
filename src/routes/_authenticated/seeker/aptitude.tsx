@@ -90,6 +90,7 @@ function AptitudeAssessmentPage() {
     );
     const total = currentQuestions.length || 1;
     const accuracy = Math.round((correctCount / total) * 100);
+    const timeTaken = timedMode ? Math.max(0, totalSecondsAllocated - secondsLeft) : null;
     saveAptitudeAttempt({
       id: `apt-${Date.now()}`,
       date: new Date().toLocaleDateString(),
@@ -98,8 +99,22 @@ function AptitudeAssessmentPage() {
       total,
       accuracy,
       timed: timedMode,
+      timeTaken,
+      questions: currentQuestions,
+      answers: currentAnswers,
     });
     setHistory(loadAptitudeHistory());
+    setStage("results");
+  };
+
+  const reviewPastAttempt = (attempt: AptitudeAttemptSummary) => {
+    if (!attempt.questions?.length) return;
+    setSelectedMode(attempt.mode);
+    setTimedMode(attempt.timed);
+    setQuestions(attempt.questions);
+    setAnswers(attempt.answers ?? {});
+    setTotalSecondsAllocated(attempt.timeTaken ?? 0);
+    setSecondsLeft(0);
     setStage("results");
   };
 
@@ -233,26 +248,44 @@ function AptitudeAssessmentPage() {
 
         {history.length > 0 && (
           <Card className="p-5">
-            <h2 className="text-sm font-semibold">Recent Test Attempts</h2>
+            <h2 className="text-sm font-semibold">Recent Test Attempts (Click to Review Solutions)</h2>
             <div className="mt-3 divide-y text-sm">
-              {history.slice(0, 5).map((item) => (
-                <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline">{item.mode}</Badge>
-                    <span className="text-xs text-muted-foreground">
-                      {item.timed ? "Timed" : "Practice"} · {item.date}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 font-medium tabular-nums">
-                    <span>
-                      {item.score}/{item.total}
-                    </span>
-                    <Badge variant={item.accuracy >= 70 ? "default" : "secondary"}>
-                      {item.accuracy}%
-                    </Badge>
-                  </div>
-                </div>
-              ))}
+              {history.slice(0, 5).map((item) => {
+                const canReview = Boolean(item.questions?.length);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled={!canReview}
+                    onClick={() => reviewPastAttempt(item)}
+                    className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-md px-2 py-2.5 text-left transition-colors ${
+                      canReview
+                        ? "cursor-pointer hover:bg-accent/30"
+                        : "cursor-default opacity-75"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Badge variant="outline">{item.mode}</Badge>
+                      <span className="text-xs text-muted-foreground">
+                        {item.timed ? "Timed" : "Practice"} · {item.date}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 font-medium tabular-nums">
+                      <span>
+                        {item.score}/{item.total}
+                      </span>
+                      <Badge variant={item.accuracy >= 70 ? "default" : "secondary"}>
+                        {item.accuracy}%
+                      </Badge>
+                      {canReview && (
+                        <span className="text-xs font-medium text-primary underline">
+                          Review Solutions
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </Card>
         )}
