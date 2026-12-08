@@ -58,7 +58,7 @@ function AppSidebar({ items, groupLabel }: { items: NavItem[]; groupLabel: strin
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B2967D] text-[#FAF8F4]">
             <Brain className="h-4 w-4" />
           </div>
-          {!collapsed && <span className="font-bold tracking-tight">Skill Sync</span>}
+          {!collapsed && <span className="font-bold tracking-tight">Placify</span>}
         </div>
         <SidebarGroup>
           <SidebarGroupLabel>{groupLabel}</SidebarGroupLabel>

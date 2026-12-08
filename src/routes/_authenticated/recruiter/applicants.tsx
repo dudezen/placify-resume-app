@@ -173,7 +173,7 @@ function Applicants() {
                   applicationId: a.id,
                   candidateName: a.seeker?.full_name || "Candidate",
                   jobTitle: a.job?.title || "Open Role",
-                  companyName: profile?.company_name || "Skill Sync Partner",
+                  companyName: profile?.company_name || "Placify Partner",
                   recruiterName: profile?.full_name || "Recruiter",
                   matchScore: a.match_score,
                 });

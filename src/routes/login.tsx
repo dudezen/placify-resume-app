@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
-  head: () => ({ meta: [{ title: "Login — Skill Sync AI" }] }),
+  head: () => ({ meta: [{ title: "Login — Placify" }] }),
 });
 
 type ForgotStep = "closed" | "email" | "reset" | "success";
@@ -98,7 +98,7 @@ function LoginPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[image:var(--gradient-primary)]">
             <Brain className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="text-lg font-bold">Skill Sync AI</span>
+          <span className="text-lg font-bold">Placify</span>
         </Link>
 
         <div className="rounded-2xl border bg-card p-8 shadow-[var(--shadow-soft)]">

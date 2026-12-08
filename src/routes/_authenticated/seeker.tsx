@@ -20,13 +20,13 @@ import {
 const baseItems: NavItem[] = [
   { title: "Dashboard", url: "/seeker/dashboard", icon: LayoutDashboard },
   { title: "Analyzer", url: "/seeker/analyzer", icon: Sparkles },
-  { title: "Resume Questions", url: "/seeker/resume-questions", icon: MessageSquareQuote },
-  { title: "Core Notes & FAQs", url: "/seeker/core-notes", icon: BookOpen },
-  { title: "AI Mock Interview", url: "/seeker/mock-interview", icon: Mic },
-  { title: "Aptitude Assessment", url: "/seeker/aptitude", icon: GraduationCap },
-  { title: "Responses", url: "/seeker/responses", icon: MessageSquare },
   { title: "My Resumes", url: "/seeker/resumes", icon: FileText },
+  { title: "Resume Questions", url: "/seeker/resume-questions", icon: MessageSquareQuote },
+  { title: "Aptitude Assessment", url: "/seeker/aptitude", icon: GraduationCap },
+  { title: "AI Mock Interview", url: "/seeker/mock-interview", icon: Mic },
+  { title: "Core Notes & FAQs", url: "/seeker/core-notes", icon: BookOpen },
   { title: "Browse Jobs", url: "/seeker/jobs", icon: Briefcase },
+  { title: "Responses", url: "/seeker/responses", icon: MessageSquare },
   { title: "Career Roadmaps", url: "/seeker/roadmaps", icon: Compass },
   { title: "Profile", url: "/seeker/profile", icon: User },
 ];

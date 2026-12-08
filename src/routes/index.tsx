@@ -16,13 +16,13 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Skill Sync AI — AI Resume Matching & Recruitment Platform" },
+      { title: "Placify — AI Resume Matching & Recruitment Platform" },
       {
         name: "description",
         content:
           "Dual-sided AI recruitment platform. Job seekers get ATS scores, smart matching, and career roadmaps. Recruiters get instant resume insights with red and green flags.",
       },
-      { property: "og:title", content: "Skill Sync AI" },
+      { property: "og:title", content: "Placify" },
       { property: "og:description", content: "AI-powered recruitment and career growth." },
     ],
   }),
@@ -37,7 +37,7 @@ function Landing() {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[image:var(--gradient-primary)] shadow-[var(--shadow-soft)]">
               <Brain className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="font-bold tracking-tight">Skill Sync AI</span>
+            <span className="font-bold tracking-tight">Placify</span>
           </Link>
           <nav className="hidden items-center gap-6 text-sm md:flex">
             <a href="#features" className="text-muted-foreground hover:text-foreground">Features</a>
@@ -68,7 +68,7 @@ function Landing() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-[#F5F1EA]/80">
-            Skill Sync AI brings resume parsing, ATS scoring, intelligent job matching, recruiter
+            Placify brings resume parsing, ATS scoring, intelligent job matching, recruiter
             insights, and personalized career roadmaps into one platform.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -192,7 +192,7 @@ function Landing() {
 
       <footer className="border-t border-[#7D5A44]/30 bg-[#4A342A] text-[#F5F1EA]/80">
         <div className="mx-auto max-w-6xl px-6 py-8 text-center text-xs">
-          © {new Date().getFullYear()} Skill Sync AI · AI-powered recruitment and career growth
+          © {new Date().getFullYear()} Placify · AI-powered recruitment and career growth
         </div>
       </footer>
     </div>

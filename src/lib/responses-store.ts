@@ -400,7 +400,7 @@ export function ensureThreadForApplicant(params: {
     applicationId: params.applicationId,
     candidateName: params.candidateName,
     recruiterName: params.recruiterName || "Hiring Team",
-    companyName: params.companyName || "Skill Sync Partner",
+    companyName: params.companyName || "Placify Partner",
     jobTitle: params.jobTitle,
     matchScore: params.matchScore ?? undefined,
     status: "Under Review",

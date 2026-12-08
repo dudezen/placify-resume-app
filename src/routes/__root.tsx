@@ -74,10 +74,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Skill Sync AI — AI Resume Matching & Recruitment" },
+      { title: "Placify — AI Resume Matching & Recruitment" },
       { name: "description", content: "AI-powered resume analysis, ATS scoring, intelligent job matching, and career roadmaps for job seekers and recruiters." },
-      { name: "author", content: "Skill Sync AI" },
-      { property: "og:title", content: "Skill Sync AI" },
+      { name: "author", content: "Placify" },
+      { property: "og:title", content: "Placify" },
       { property: "og:description", content: "AI-powered recruitment and career growth platform." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
